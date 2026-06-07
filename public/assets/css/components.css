@@ -44,6 +44,17 @@
     color: white;
 }
 
+.btn--secondary {
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+}
+
+.btn--secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent-glow);
+}
+
 .btn--small {
     min-height: 36px;
     padding: 0 var(--space-md);
@@ -176,8 +187,32 @@
     border-radius: var(--radius-btn);
 }
 
-.passkey-info { display: flex; flex-direction: column; gap: var(--space-xs); }
+.passkey-info { display: flex; flex-direction: column; gap: var(--space-xs); min-width: 0; flex: 1; }
+.passkey-name-row { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; }
 .passkey-name { font-weight: 500; }
+.passkey-name-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 36px;
+    padding: 0 var(--space-md);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-btn);
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.875rem;
+}
+.passkey-name-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+.passkey-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-shrink: 0;
+}
+.passkey-rename-form { display: flex; align-items: center; gap: var(--space-sm); width: 100%; }
 
 .section-header {
     display: flex;

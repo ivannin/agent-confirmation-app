@@ -71,6 +71,43 @@ final class AccountController
         return Response::redirect('/account/' . $token);
     }
 
+    public function renamePasskey(Request $request): Response
+    {
+        $token = (string) $request->param('token', '');
+        $credentialId = (int) $request->input('credential_id', 0);
+        $name = trim((string) $request->input('name', ''));
+
+        $session = $this->sessionService->findAccountByToken($token);
+
+        if ($session === null || !$session->isActive()) {
+            return Response::json(['error' => 'Session invalid'], 403);
+        }
+
+        if ($credentialId <= 0) {
+            return Response::json(['error' => 'Invalid credential'], 400);
+        }
+
+        if (mb_strlen($name) > 100) {
+            return Response::json(['error' => 'Имя не должно превышать 100 символов'], 400);
+        }
+
+        $storedName = $name === '' ? null : $name;
+
+        $stmt = Database::connection()->prepare(
+            'UPDATE passkey_credentials SET name = :name WHERE id = :id AND user_email = :email',
+        );
+        $stmt->execute(['name' => $storedName, 'id' => $credentialId, 'email' => $session->userEmail]);
+
+        if ($stmt->rowCount() === 0) {
+            return Response::json(['error' => 'Credential not found'], 404);
+        }
+
+        return Response::json([
+            'success' => true,
+            'name' => $storedName ?? 'Passkey',
+        ]);
+    }
+
     /** @return list<array<string, mixed>> */
     private function getPasskeys(string $email): array
     {

@@ -32,6 +32,7 @@ $router->add('GET', '/confirm/{token}', [ConfirmPageController::class, 'show']);
 // Web routes — account (protected by session token in URL)
 $router->add('GET', '/account/{token}', [AccountController::class, 'show']);
 $router->add('POST', '/account/{token}/passkey/delete', [AccountController::class, 'deletePasskey']);
+$router->add('POST', '/account/{token}/passkey/rename', [AccountController::class, 'renamePasskey']);
 
 // Passkey routes
 $router->add('POST', '/passkey/register/options', [PasskeyController::class, 'registerOptions']);

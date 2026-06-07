@@ -35,15 +35,20 @@ $expiresTimestamp = strtotime($expiresAt);
         <?php else: ?>
         <ul class="passkey-list">
             <?php foreach ($passkeys as $passkey): ?>
-            <li class="passkey-item">
+            <li class="passkey-item" data-credential-id="<?= (int) $passkey['id'] ?>">
                 <div class="passkey-info">
-                    <span class="passkey-name"><?= App\View::e($passkey['name'] ?: 'Passkey') ?></span>
+                    <div class="passkey-name-row">
+                        <span class="passkey-name"><?= App\View::e($passkey['name'] ?: 'Passkey') ?></span>
+                    </div>
                     <span class="passkey-date text-muted">Добавлен <?= App\View::e(date('d.m.Y', strtotime($passkey['created_at']))) ?></span>
                 </div>
-                <form method="POST" action="/account/<?= App\View::e($token) ?>/passkey/delete" class="passkey-delete-form">
-                    <input type="hidden" name="credential_id" value="<?= (int) $passkey['id'] ?>">
-                    <button type="submit" class="btn btn--danger btn--small">Удалить</button>
-                </form>
+                <div class="passkey-actions">
+                    <button type="button" class="btn btn--secondary btn--small passkey-rename-btn">Переименовать</button>
+                    <form method="POST" action="/account/<?= App\View::e($token) ?>/passkey/delete" class="passkey-delete-form">
+                        <input type="hidden" name="credential_id" value="<?= (int) $passkey['id'] ?>">
+                        <button type="submit" class="btn btn--danger btn--small">Удалить</button>
+                    </form>
+                </div>
             </li>
             <?php endforeach; ?>
         </ul>
