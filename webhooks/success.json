@@ -1,0 +1,6 @@
+{
+  "action": "create_flow",
+  "goal": "Accepted %XXX% for %YYY%",
+  "status": "queued",
+  "notifyPolicy": "done_only"
+}

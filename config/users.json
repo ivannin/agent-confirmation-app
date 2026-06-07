@@ -1,0 +1,7 @@
+[
+  {
+    "email": "user@example.com",
+    "webhook_url": "https://openclaw.app/webhook",
+    "webhook_key": "abc-123-dfe"
+  }
+]
